@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แผ่นพับ 6 หน้า - บุหรี่ไฟฟ้า: ความจริงที่ต้องรู้</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  :root {
+    --primary-blue: #0073e6; /* สีน้ำเงินหลัก */
+    --secondary-blue: #1a73e8; /* สีน้ำเงินเข้ม */
+    --light-bg: #f5f5f5; /* สีพื้นหลังขาว/เทาอ่อน */
+    --dark-text: #202124; /* สีตัวอักษรหลัก */
+    --gray-text: #5f6368; /* สีตัวอักษรรอง */
+    --warning-red: #ff4d4d; /* สีแดงเตือน */
+    --panel-bg: #ffffff; /* สีขาวของพาเนล */
+  }
+
+  body {
+    font-family: 'Sarabun', sans-serif;
+    margin: 0;
+    background: #e0e0e0;
+    color: var(--dark-text);
+  }
+
+  .page {
+    width: 297mm;
+    height: 210mm;
+    background: var(--light-bg);
+    margin: 20px auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .panel {
+    width: 33.33%;
+    padding: 15mm;
+    box-sizing: border-box;
+    border-right: 1px dashed #ccc;
+    display: flex;
+    flex-direction: column;
+    background: var(--panel-bg);
+  }
+
+  .panel:last-child {
+    border-right: none;
+  }
+
+  .panel-header {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid var(--primary-blue);
+    padding-bottom: 8px;
+  }
+
+  .panel-icon {
+    font-size: 1.5rem;
+    margin-right: 10px;
+    color: var(--primary-blue);
+  }
+
+  h2 {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  h3 {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 600;
+    color: var(--secondary-blue);
+    margin: 10px 0;
+    font-size: 1rem;
+  }
+
+  p, ul {
+    line-height: 1.7;
+    font-size: 14px;
+    color: var(--gray-text);
+    margin: 0 0 12px;
+  }
+
+  ul {
+    padding-left: 20px;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  .warning-box {
+    background: rgba(255, 77, 77, 0.1);
+    border-left: 4px solid var(--warning-red);
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .warning-box strong {
+    color: var(--warning-red);
+  }
+
+  .info-box {
+    background: rgba(0, 115, 230, 0.1);
+    border-left: 4px solid var(--primary-blue);
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .info-box strong {
+    color: var(--primary-blue);
+  }
+
+  img {
+    width: 100%;
+    border-radius: 8px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+  }
+
+  .cover-image {
+    height: 120px;
+    object-fit: cover;
+  }
+
+  .stats-container {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    gap: 10px;
+  }
+
+  .stat-item {
+    text-align: center;
+    background: var(--panel-bg);
+    padding: 10px 5px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    flex: 1;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+
+  .stat-number {
+    font-family: 'Kanit', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--warning-red);
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    color: var(--gray-text);
+  }
+
+  .icon-list {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .icon-list li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+
+  .icon-list li i {
+    color: var(--primary-blue);
+    margin-right: 10px;
+    margin-top: 2px;
+    width: 16px;
+  }
+
+  .chemical-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    background: var(--light-bg);
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+  }
+
+  .chemical-icon {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--warning-red);
+    color: white;
+    border-radius: 50%;
+    margin-right: 10px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+
+  .step-container {
+    counter-reset: step-counter;
+  }
+
+  .step-item {
+    position: relative;
+    padding-left: 35px;
+    margin-bottom: 15px;
+  }
+
+  .step-item::before {
+    counter-increment: step-counter;
+    content: counter(step-counter);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 25px;
+    height: 25px;
+    background: var(--primary-blue);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .contact-item i {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--secondary-blue);
+    color: white;
+    border-radius: 50%;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+
+  footer {
+    text-align: center;
+    padding: 10px;
+    background: var(--dark-text);
+    color: white;
+    font-size: 12px;
+  }
+
+  .label {
+    position: absolute;
+    top: 5mm;
+    left: 5mm;
+    font-size: 12px;
+    color: #999;
+  }
+
+  /* ซ่อนแนวพับเวลา print */
+  @media print {
+    body {
+      background: none;
+    }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .panel {
+      border-right: none;
+    }
+    .label {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====================== หน้า 1 (ด้านนอก) ====================== -->
+<div class="page">
+  <div class="label">หน้า 1 (ด้านนอก)</div>
+
+  <!-- ด้านหลังใน -->
+  <div class="panel">
+    <div class="panel-header">
+      <i class="fas fa-phone-alt panel-icon"></i>
+      <h2>ขอความช่วยเหลือ</h2>
+    </div>
+    <p>หากคุณหรือคนใกล้ชิดกำลังดิ้นรนกับการเลิกบุหรี่ไฟฟ้า มีทรัพยากรมากมายที่สามารถช่วยได้</p>
+    
+    <div class="contact-item">
+      <i class="fas fa-phone"></i>
+      <div>
+        <strong>สายด่วนเลิกบุหรี่:</strong> 1600
+      </div>
+    </div>
+    
+    <div class="contact-item">
+      <i class="fas fa-globe"></i>
+      <div>
+        <strong>เว็บไซต์:</strong> www.quitnow.or.th
+      </div>
+    </div>
+    
+    <div class="contact-item">
+      <i class="fab fa-line"></i>
+      <div>
+        <strong>Line ID:</strong> @quitnow
+      </div>
+    </div>
+    
+    <img src="วันใหม่.jpg" alt="การปรึกษาเรื่องการเลิกบุหรี่" class="cover-image">
+    
+    <div class="info-box">
+      <strong>จำไว้!</strong> การเลิกบุหรี่เป็นกระบวนการ แต่ด้วยการสนับสนุนที่เหมาะสม คุณสามารถทำได้!
+    </div>
+  </div>
+
+  <!-- ด้านหลังกลาง -->
+  <div class="panel">
+
+    <div class="panel-header">
+      <i class="fas fa-exclamation-triangle panel-icon"></i>
+      <h2>ข้อความเตือน</h2>
+    </div>
+    
+
+    <img src="นิโคติน.jpg" alt="ป้ายเตือนบุหรี่ไฟฟ้า" class="cover-image">
+    
+    <div class="warning-box">
+      <strong>"บุหรี่ไฟฟ้าไม่ใช่ทางเลือกที่ปลอดภัยกว่าบุหรี่มวน"</strong>
+    </div>
+    
+    <p>แม้จะมีการโฆษณาว่าบุหรี่ไฟฟ้าเป็นทางเลือกที่ดีกว่า แต่ความจริงก็คือยังคงมีสารเคมีอันตรายและสารก่อมะเร็งมากมาย</p>
+  </div>
+
+  <!-- ปกหน้า -->
+  <div class="panel">
+    <div class="panel-header">
+      <i class="fas fa-smoking-ban panel-icon"></i>
+      <h2>บุหรี่ไฟฟ้า: ความจริงที่ต้องรู้</h2>
+    </div>
+    
+    <img src="ความจริง.jpg" alt="บุหรี่ไฟฟ้า" class="cover-image">
+    
+    <div class="stats-container">
+      <div class="stat-item">
+        <div class="stat-number">7,000+</div>
+        <div class="stat-label">สารเคมี</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">60+</div>
+        <div class="stat-label">สารก่อมะเร็ง</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2X</div>
+        <div class="stat-label">เสี่ยงโรคหัวใจ</div>
+      </div>
+    </div>
+    
+    <p style="text-align:center; font-weight:600; color:var(--warning-red);">อันตรายต่อสุขภาพ… รู้ไว้ก่อนสาย!</p>
+    <p style="text-align:center; font-size:12px;">จัดทำโดย: กรมสุขภาพจิต กระทรวงสาธารณสุข</p>
+  </div>
+</div>
+
+<!-- ====================== หน้า 2 (ด้านใน) ====================== -->
+<div class="page">
+  <div class="label">หน้า 2 (ด้านใน)</div>
+
+  <!-- ตอนที่ 1 -->
+  <div class="panel">
+    <div class="panel-header">
+      <i class="fas fa-question-circle panel-icon"></i>
+      <h2>บุหรี่ไฟฟ้าคืออะไร?</h2>
+    </div>
+    
+    <img src="รู้หรือไม่ บุหรี่ไฟฟ้าคือ .jpg" alt="อุปกรณ์บุหรี่ไฟฟ้า" class="cover-image">
+    
+    <p>บุหรี่ไฟฟ้า (E-cigarette) คืออุปกรณ์ที่ใช้พลังงานไฟฟ้าเพื่อทำให้น้ำยาที่มีนิโคตินกลายเป็นไอหมอกเพื่อสูดเข้าสู่ร่างกาย</p>
+    
+    <div class="info-box">
+      <strong>ความจริง:</strong> บุหรี่ไฟฟ้าไม่ได้ช่วยให้คุณเลิกบุหรี่ แต่เป็นการเปลี่ยนวิธีการเสพติดนิโคตินเท่านั้น
+    </div>
+  </div>
+
+  <!-- ตอนที่ 2 -->
+  <div class="panel">
+    <div class="panel-header">
+      <i class="fas fa-skull-crossbones panel-icon"></i>
+      <h2>อันตรายที่ต้องเผชิญ</h2>
+    </div>
+    
+    <ul class="icon-list">
+      <li>
+        <i class="fas fa-lungs"></i>
+        <div>
+          <strong>ระบบทางเดินหายใจ:</strong> ทำลายปอด ทำให้ไอเรื้อรัง และเพิ่มความเสี่ยงของมะเร็งปอด
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-heartbeat"></i>
+        <div>
+          <strong>หัวใจและหลอดเลือด:</strong> เพิ่มความดันโลหิต และความเสี่ยงของโรคหัวใจและหลอดเลือดสมอง
+        </div>
+      </li>
+      <li>
+        <i class="fas fa-brain"></i>
+        <div>
+          <strong>สมอง:</strong> นิโคตินส่งผลต่อการพัฒนาสมองในวัยรุ่น ทำให้เสพติดง่ายและส่งผลต่อความจำ
+        </div>
+      </li>
+    </ul>
+    
+    <div class="warning-box">
+      <strong>คำเตือน:</strong> แบตเตอรี่ของบุหรี่ไฟฟ้าอาจระเบิดได้ ทำให้ได้รับบาดเจ็บสาหัสหรือถึงแก่ชีวิต
+    </div>
+  </div>
+
+  <!-- ตอนที่ 3 -->
+  <div class="panel">
+    <div class="panel-header">
+      <i class="fas fa-flask panel-icon"></i>
+      <h2>สารพิษซ่อนอยู่</h2>
+    </div>
+    
+    <div class="chemical-item">
+      <div class="chemical-icon">N</div>
+      <div>
+        <strong>นิโคติน:</strong> ทำให้เสพติดสูง ปรับเปลี่ยนการทำงานของสมอง
+      </div>
+    </div>
+    
+    <div class="chemical-item">
+      <div class="chemical-icon">P</div>
+      <div>
+        <strong>โพรไพลีนไกลคอล:</strong> เป็นส่วนประกอบของน้ำมันเบรก ระคายเคืองระบบหายใจ
+      </div>
+    </div>
+    
+    <div class="chemical-item">
+      <div class="chemical-icon">G</div>
+      <div>
+        <strong>กลีเซอรีน:</strong> เมื่อถูกความร้อนจะกลายเป็นสารก่อมะเร็ง
+      </div>
+    </div>
+    
+    <div class="chemical-item">
+      <div class="chemical-icon">H</div>
+      <div>
+        <strong>โลหะหนัก:</strong> เช่น ตะกั่วและนิกเกิล สะสมในร่างกายทำลายอวัยวะต่างๆ
+      </div>
+    </div>
+
+    <h3>ขั้นตอนการเริ่มเลิก</h3>
+    <div class="step-container">
+      <div class="step-item">ตั้งเป้าหมายวันเลิกที่ชัดเจน</div>
+      <div class="step-item">บอกคนใกล้ชิดเพื่อขอรับการสนับสนุน</div>
+      <div class="step-item">หากิจกรรมออกกำลังกายที่ชื่นชอบ</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  แผ่นพับ 6 หน้า | โครงการให้ความรู้เรื่องบุหรี่ไฟฟ้า | กรมสุขภาพจิต กระทรวงสาธารณสุข
+</footer>
+
+</body>
+</html>
